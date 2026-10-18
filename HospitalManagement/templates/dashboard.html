@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Hospital Dashboard</h2>
+            <p class="text-muted mb-0">
+                Welcome to CarePoint Hospital Management System
+            </p>
+        </div>
+        <span class="badge text-bg-primary p-2">Overview</span>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Total Patients</div>
+                    <h2 class="fw-bold text-primary">
+                        {{ total_patients }}
+                    </h2>
+                    <a href="{{ url_for('patients') }}"
+                       class="small text-decoration-none">
+                        View patients →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Total Doctors</div>
+                    <h2 class="fw-bold text-success">
+                        {{ total_doctors }}
+                    </h2>
+                    <a href="{{ url_for('doctors') }}"
+                       class="small text-decoration-none">
+                        View doctors →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Total Appointments</div>
+                    <h2 class="fw-bold text-info">
+                        {{ total_appointments }}
+                    </h2>
+                    <a href="{{ url_for('appointments') }}"
+                       class="small text-decoration-none">
+                        View appointments →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted mb-2">Scheduled</div>
+                    <h2 class="fw-bold text-warning">
+                        {{ scheduled_appointments }}
+                    </h2>
+                    <span class="small text-muted">
+                        Awaiting completion
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Appointment Status -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Appointment Status Summary</h5>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 rounded bg-light">
+                        <span class="text-muted">Completed</span>
+                        <h3 class="text-success fw-bold mb-0">
+                            {{ completed_appointments }}
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 rounded bg-light">
+                        <span class="text-muted">Cancelled</span>
+                        <h3 class="text-danger fw-bold mb-0">
+                            {{ cancelled_appointments }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Quick Actions</h5>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('add_patient') }}"
+                   class="btn btn-primary">
+                    + Register Patient
+                </a>
+
+                <a href="{{ url_for('add_doctor') }}"
+                   class="btn btn-success">
+                    + Add Doctor
+                </a>
+
+                <a href="{{ url_for('add_appointment') }}"
+                   class="btn btn-outline-primary">
+                    + Schedule Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

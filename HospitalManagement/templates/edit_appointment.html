@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+        <div class="card-body p-4">
+            <h2 class="mb-4">Edit Appointment</h2>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Patient</label>
+                    <select name="patient_id" class="form-select" required>
+                        <option value="">Select patient</option>
+                        {% for patient in patients %}
+                        <option value="{{ patient['patient_id'] }}"
+                            {% if (appointment['patient_id'] | string) == (patient['patient_id'] | string) %}selected{% endif %}>
+                            {{ patient['full_name'] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Doctor</label>
+                    <select name="doctor_id" class="form-select" required>
+                        <option value="">Select doctor</option>
+                        {% for doctor in doctors %}
+                        <option value="{{ doctor['doctor_id'] }}"
+                            {% if (appointment['doctor_id'] | string) == (doctor['doctor_id'] | string) %}selected{% endif %}>
+                            {{ doctor['full_name'] }} — {{ doctor['specialization'] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Appointment Date</label>
+                    <input type="date" name="appointment_date"
+                           class="form-control"
+                           value="{{ appointment['appointment_date'] }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Appointment Time</label>
+                    <input type="time" name="appointment_time"
+                           class="form-control"
+                           value="{{ appointment['appointment_time'] }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Reason for Visit</label>
+                    <textarea name="reason" class="form-control"
+                              rows="3" maxlength="500"
+                              required>{{ appointment['reason'] }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Appointment Status</label>
+                    <select name="status" class="form-select" required>
+                        {% for option in ['Scheduled', 'Completed', 'Cancelled'] %}
+                        <option value="{{ option }}"
+                            {% if appointment['status'] == option %}selected{% endif %}>
+                            {{ option }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+                <a href="{{ url_for('appointments') }}"
+                   class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

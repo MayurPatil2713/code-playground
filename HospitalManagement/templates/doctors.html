@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Doctor Management | CarePoint Hospital{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Doctor Management</h2>
+        <p class="text-muted">Manage doctors and their specializations.</p>
+    </div>
+
+    <a href="{{ url_for('add_doctor') }}" class="btn btn-primary">
+        + Add Doctor
+    </a>
+</div>
+
+<form method="GET" action="{{ url_for('doctors') }}" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="search" class="form-control"
+               placeholder="Search by name or specialization"
+               value="{{ search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="{{ url_for('doctors') }}"
+           class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Consultation Fee</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctors %}
+                    <tr>
+                        <td>{{ doctor["doctor_id"] }}</td>
+                        <td>{{ doctor["full_name"] }}</td>
+                        <td>{{ doctor["specialization"] }}</td>
+                        <td>{{ doctor["phone"] }}</td>
+                        <td>{{ doctor["email"] }}</td>
+                        <td>₹{{ "%.2f"|format(doctor["consultation_fee"]) }}</td>
+                        <td>
+                            <a href="{{ url_for('edit_doctor', doctor_id=doctor['doctor_id']) }}"
+                            class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+                            
+                            <form method="POST"
+                                action="{{ url_for('delete_doctor', doctor_id=doctor['doctor_id']) }}"
+                                class="d-inline"
+                                onsubmit="return confirm('Are you sure you want to delete this doctor?');">
+
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    Delete
+                                </button>
+                            </form>
+
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            No doctors registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

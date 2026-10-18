@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register Patient | CarePoint Hospital{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-4">Register New Patient</h2>
+
+                <form method="POST" action="{{ url_for('add_patient') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="full_name"
+                               class="form-control" maxlength="120"
+                               value="{{ request.form.get('full_name', '') }}"
+                               required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Age</label>
+                            <input type="number" name="age"
+                                   class="form-control" min="0" max="130"
+                                   value="{{ request.form.get('age', '') }}"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select" required>
+                                <option value="">Select gender</option>
+                                {% for option in ["Male", "Female", "Other"] %}
+                                <option value="{{ option }}"
+                                    {% if request.form.get('gender') == option %}
+                                    selected
+                                    {% endif %}>
+                                    {{ option }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" name="phone"
+                               class="form-control" maxlength="20"
+                               value="{{ request.form.get('phone', '') }}"
+                               required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Address</label>
+                        <textarea name="address" class="form-control"
+                                  maxlength="300" rows="3"
+                                  required>{{ request.form.get('address', '') }}</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Patient
+                    </button>
+
+                    <a href="{{ url_for('patients') }}"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
