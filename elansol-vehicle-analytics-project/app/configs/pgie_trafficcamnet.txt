@@ -1,0 +1,16 @@
+# Template for NVIDIA TrafficCamNet. Download the model/engine separately; do not commit it.
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906911373
+model-color-format=0
+onnx-file=/opt/app/models/trafficcamnet.onnx
+model-engine-file=/opt/app/models/trafficcamnet_b1_gpu0_fp16.engine
+labelfile-path=/opt/app/models/trafficcamnet_labels.txt
+batch-size=1
+network-mode=2
+num-detected-classes=4
+gie-unique-id=1
+process-mode=1
+network-type=0
+cluster-mode=2
+interval=0

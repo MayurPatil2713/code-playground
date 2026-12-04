@@ -1,0 +1,49 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.11.3
+    ports:
+      - "8554:8554" # RTSP ingest / playback
+      - "8888:8888" # HLS playback
+      - "9997:9997" # Control API
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vehicle_analytics
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: analytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db-init.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analytics -d vehicle_analytics"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql://analytics:analytics@postgres:5432/vehicle_analytics
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dashboard:
+    build: ./web
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:

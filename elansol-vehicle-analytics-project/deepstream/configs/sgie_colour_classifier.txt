@@ -1,0 +1,13 @@
+# SGIE template: process-mode=2 means classification runs on PGIE object crops, not whole frames.
+[property]
+gpu-id=0
+process-mode=2
+gie-unique-id=2
+operate-on-gie-id=1
+operate-on-class-ids=0;1;2;3
+network-type=1
+batch-size=16
+classifier-threshold=0.45
+onnx-file=/opt/models/vehicle_colour.onnx
+model-engine-file=/opt/models/vehicle_colour_b1_gpu0_fp16.engine
+labelfile-path=/opt/models/vehicle_colour_labels.txt

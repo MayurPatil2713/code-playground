@@ -1,0 +1,14 @@
+# SGIE runs only on PGIE's vehicle objects. Set operate-on-class-ids to your PGIE's vehicle class IDs.
+[property]
+gpu-id=0
+onnx-file=/opt/app/models/vehicle_color.onnx
+model-engine-file=/opt/app/models/vehicle_color_b1_gpu0_fp16.engine
+labelfile-path=/opt/app/models/vehicle_color_labels.txt
+batch-size=16
+network-mode=2
+gie-unique-id=2
+process-mode=2
+operate-on-gie-id=1
+operate-on-class-ids=0;1;2;3
+network-type=1
+classifier-threshold=0.45

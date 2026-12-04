@@ -1,0 +1,10 @@
+# PGIE template. Supply a DeepStream-compatible detector model and labels before execution.
+[property]
+gpu-id=0
+process-mode=1
+gie-unique-id=1
+network-type=0
+batch-size=1
+onnx-file=/opt/models/vehicle_detector.onnx
+model-engine-file=/opt/models/vehicle_detector_b1_gpu0_fp16.engine
+labelfile-path=/opt/models/vehicle_detector_labels.txt
