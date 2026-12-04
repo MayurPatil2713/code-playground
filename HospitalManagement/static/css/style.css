@@ -32,3 +32,117 @@ body {
 h2 {
     font-weight: 700;
 }
+
+
+/* General page styling */
+body {
+    background-color: #f4f7fb;
+    color: #263238;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+main.container {
+    max-width: 1200px;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Page headings */
+h1, h2, h3, h4 {
+    color: #173b63;
+    font-weight: 600;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(25, 55, 90, 0.07);
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border-radius: 7px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #5595dc;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #34495e;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 7px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #1769aa;
+    border-color: #1769aa;
+}
+
+.btn-primary:hover {
+    background-color: #12558a;
+    border-color: #12558a;
+}
+
+/* Tables */
+.table {
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #eaf1f8;
+    color: #24496b;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table-responsive {
+    border-radius: 10px;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 8px;
+}
+
+/* Small-screen adjustments */
+@media (max-width: 768px) {
+    main.container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .table {
+        font-size: 14px;
+    }
+
+    .btn {
+        margin-bottom: 3px;
+    }
+}
+

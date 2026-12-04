@@ -1,15 +1,34 @@
 
 from flask import Flask, render_template, request, redirect, url_for, flash, session
+from flask_wtf.csrf import CSRFProtect
 from database import init_db, get_db_connection
 from werkzeug.security import generate_password_hash, check_password_hash
+from functools import wraps
+import os
 
 app = Flask(__name__)
 
 # Development only. Set a private environment variable before deployment.
-app.config["SECRET_KEY"] = "dev-only-change-this-key"
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY")
+
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("FLASK_SECRET_KEY environment variable is not set.")
+
+CSRFProtect(app)
+
+def login_required(view_function):
+    @wraps(view_function)
+    def wrapped_view(*args, **kwargs):
+        if not session.get("user_id"):
+            flash("Please log in to access this page.", "warning")
+            return redirect(url_for("login"))
+
+        return view_function(*args, **kwargs)
+
+    return wrapped_view
+
 
 init_db()
-
 
 @app.route("/")
 def home():
@@ -18,6 +37,7 @@ def home():
 
 
 @app.route("/patients")
+@login_required
 def patients():
     search = request.args.get("search", "").strip()     
 
@@ -48,6 +68,7 @@ def patients():
 
 
 @app.route("/patients/add", methods=["GET", "POST"])
+@login_required
 def add_patient():
     if request.method == "POST":
         full_name = request.form.get("full_name", "").strip()
@@ -97,6 +118,7 @@ def add_patient():
 
 
 @app.route("/patients/edit/<int:patient_id>", methods=["GET", "POST"])
+@login_required
 def edit_patient(patient_id):
     connection = get_db_connection()
 
@@ -177,6 +199,7 @@ def edit_patient(patient_id):
 
 
 @app.route("/patients/delete/<int:patient_id>", methods=["POST"])
+@login_required
 def delete_patient(patient_id):
     connection = get_db_connection()
 
@@ -203,6 +226,7 @@ def delete_patient(patient_id):
 
 
 @app.route("/doctors")
+@login_required
 def doctors():
     search = request.args.get("search", "").strip()
 
@@ -231,6 +255,7 @@ def doctors():
     )
 
 @app.route("/doctors/add", methods=["GET", "POST"])
+@login_required
 def add_doctor():
     if request.method == "POST":
         full_name = request.form.get("full_name", "").strip()
@@ -282,6 +307,7 @@ def add_doctor():
 
 
 @app.route("/doctors/edit/<int:doctor_id>", methods=["GET", "POST"])
+@login_required
 def edit_doctor(doctor_id):
     connection = get_db_connection()
     doctor = connection.execute(
@@ -359,6 +385,7 @@ def edit_doctor(doctor_id):
 
 
 @app.route("/doctors/delete/<int:doctor_id>", methods=["POST"])
+@login_required
 def delete_doctor(doctor_id):
     connection = get_db_connection()
 
@@ -385,6 +412,7 @@ def delete_doctor(doctor_id):
 
 
 @app.route("/appointments")
+@login_required
 def appointments():
     connection = get_db_connection()
 
@@ -414,6 +442,7 @@ def appointments():
 
 
 @app.route("/appointments/add", methods=["GET", "POST"])
+@login_required
 def add_appointment():
     connection = get_db_connection()
 
@@ -532,6 +561,7 @@ def add_appointment():
     )
 
 @app.route("/appointments/edit/<int:appointment_id>", methods=["GET", "POST"])
+@login_required
 def edit_appointment(appointment_id):
     connection = get_db_connection()
 
@@ -659,6 +689,7 @@ def edit_appointment(appointment_id):
 
 
 @app.route("/appointments/delete/<int:appointment_id>", methods=["POST"])
+@login_required
 def delete_appointment(appointment_id):
     connection = get_db_connection()
 
@@ -680,11 +711,12 @@ def delete_appointment(appointment_id):
     connection.commit()
     connection.close()
 
-    flash("Appointment deleted successfully.", "success")
+    flash("Appointment deleted successfully.", "success")/lo
     return redirect(url_for("appointments"))
 
 
 @app.route("/dashboard")
+@login_required
 def dashboard():
     connection = get_db_connection()
 
